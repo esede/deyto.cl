@@ -48,7 +48,11 @@ window.DEYTO = {
   resenas: [                            // reseñas reales de Google (autor, estrellas, texto)
     { autor: "Gladys Cavagnola", estrellas: 5, texto: "" }
   ],
-  reels: ["DhBrllMDVW8", "DYpa3NER9fZ", "DdHwZ06PzAp"],   // códigos de reels de Instagram
+  reels: [                              // videos de Instagram (se abren en Instagram)
+    { codigo: "DhBrllMDVW8", titulo: "No vendemos cortinas de cualquier parte: las fabricamos", img: "assets/fotos/foto3-fabrica-perfilado.jpg" },
+    { codigo: "DYpa3NER9fZ", titulo: "Así instalamos una cortina metálica", img: "assets/fotos/foto2-instalacion-equipo.jpg" },
+    { codigo: "DdHwZ06PzAp", titulo: "Perfilado del acero en nuestra fábrica", img: "assets/fotos/foto4-perfilado-acero.jpg" }
+  ],
 
   destacados: [
     { valor: "+10", texto: "años de experiencia" },
@@ -84,7 +88,7 @@ window.DEYTO = {
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 [hidden]{display:none!important}
-body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,video{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1120px,92vw);margin-inline:auto}
@@ -175,8 +179,15 @@ header{position:sticky;top:0;z-index:50;background:rgba(244,246,250,.88);backdro
 .gallery figure{aspect-ratio:3/5;border-radius:14px;overflow:hidden;background:var(--paper-2);position:relative}
 .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .gallery figure.wide{grid-column:span 2;aspect-ratio:auto}
-.reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin-top:2.4rem}
-.reels iframe{width:100%;height:560px;border:0;border-radius:14px;background:#fff}
+.reels-head{margin:3rem 0 1.2rem;font-size:1.6rem}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.reel{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:var(--ink);color:#fff;display:flex;align-items:flex-end}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;transition:transform .5s,opacity .3s}
+.reel:hover img{transform:scale(1.05);opacity:.75}
+.reel .play{position:absolute;top:36%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.reel .play::after{content:"";border-left:18px solid var(--gold);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.reel span{position:relative;padding:1rem 1.1rem;font-weight:600;font-size:.95rem;line-height:1.3;background:linear-gradient(transparent,rgba(0,0,0,.75));width:100%}
+.reel small{display:block;font-weight:500;opacity:.8;font-size:.78rem;margin-top:.2rem}
 .gallery figure:hover img{transform:scale(1.04)}
 .gallery .ph{aspect-ratio:4/5;display:grid;place-items:center;color:var(--muted);font-size:.85rem;background:linear-gradient(135deg,var(--paper-2),#d5deec)}
 .gallery .ph:nth-child(3n){aspect-ratio:1}
@@ -207,7 +218,13 @@ header{position:sticky;top:0;z-index:50;background:rgba(244,246,250,.88);backdro
 .loc-card dt{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
 .loc-card dd{color:var(--ink-2)}
 .map{border-radius:var(--radius);overflow:hidden;min-height:360px;background:var(--paper-2);display:grid;place-items:center}
-.map iframe{width:100%;height:100%;min-height:360px;border:0}
+.map-card{position:relative;display:flex;align-items:flex-end;width:100%;height:100%;min-height:360px;background:var(--ink);color:#fff}
+.map-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.map-card span{position:relative;padding:1.8rem;display:grid;gap:.3rem;font-size:.95rem}
+.map-card i{width:44px;height:44px;border-radius:12px;background:#ea4335;display:grid;place-items:center;margin-bottom:.4rem}
+.map-card i svg{width:24px;height:24px}
+.map-card b{font-family:"Barlow Condensed",sans-serif;font-size:1.8rem;text-transform:uppercase;line-height:1}
+.map-card em{font-style:normal;font-weight:600;color:var(--gold-2);margin-top:.4rem}
 @media(max-width:860px){.loc-grid{grid-template-columns:1fr}}
 
 /* CTA final */
@@ -221,6 +238,54 @@ footer .soc{display:flex;gap:.8rem}
 footer .soc a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff}
 footer .soc a:hover{background:rgba(255,255,255,.18)}
 footer .soc svg{width:18px;height:18px}
+
+/* Celular */
+@media(max-width:600px){
+  .hide-sm{display:none}
+  section{padding:52px 0}
+  .wrap{width:auto;margin-inline:16px}
+  .nav{height:62px}.brand img{height:40px}
+  .hero{padding:44px 0 84px}
+  .hero-logo{display:none}
+  .hero h1{font-size:clamp(2.3rem,11vw,3rem);margin-bottom:.9rem}
+  .hero p{font-size:1rem;margin-bottom:1.5rem}
+  .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cta-row .btn{justify-content:center;padding:.85em .6em;font-size:.92rem}
+  .cta-row .btn-wa{grid-column:1/-1;font-size:1.02rem;padding:1em}
+  .quick{margin-top:-52px}
+  .quick-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .quick a{padding:.85rem .8rem;gap:.6rem;border-radius:14px}
+  .quick .ic{width:38px;height:38px;border-radius:10px}
+  .quick .ic svg{width:20px;height:20px}
+  .quick small{display:none}
+  .quick b{font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  h2{font-size:2rem}
+  .lead{font-size:.98rem}
+  .stats{gap:16px 12px;margin-top:1.8rem}
+  .stat b{font-size:1.9rem}.stat span{font-size:.82rem;line-height:1.3;display:block}
+  .svc-grid{grid-template-columns:1fr;gap:10px;margin-top:1.6rem}
+  .svc{padding:1.1rem 1.2rem;border-radius:14px}
+  .svc .num{display:none}
+  .svc h3{font-size:1.25rem;margin:0 0 .25rem}
+  .svc p{font-size:.9rem}
+  .gallery-head{margin-bottom:1.2rem}
+  .gallery-head .btn{display:none}
+  .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px;scrollbar-width:none}
+  .gallery::-webkit-scrollbar{display:none}
+  .gallery figure,.gallery figure:first-child{flex:0 0 62%;aspect-ratio:3/5;scroll-snap-align:start}
+  .reels-head{margin:2rem 0 .9rem;font-size:1.35rem}
+  .reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px;scrollbar-width:none}
+  .reels::-webkit-scrollbar{display:none}
+  .reel{flex:0 0 82%;scroll-snap-align:start;aspect-ratio:4/3}
+  .score{padding:1.4rem}.score .big{font-size:3.6rem}
+  .score .btns .btn{flex:1 1 100%;justify-content:center}
+  .rv{padding:1.1rem 1.2rem}
+  .loc-card{padding:1.4rem}
+  .loc-card .cta-row .btn-ghost{grid-column:1/-1}
+  .map,.map-card{min-height:240px}
+  footer{padding:28px 0 96px}
+  footer .wrap{flex-direction:column;align-items:flex-start}
+}
 
 /* WhatsApp flotante */
 .wa-float{position:fixed;right:22px;bottom:22px;z-index:100;display:flex;align-items:center;gap:.7rem}
@@ -240,7 +305,7 @@ footer .soc svg{width:18px;height:18px}
 </head>
 <body>
 
-<div class="topbar">¿Tienes una consulta? <a data-wa href="#">Escríbenos por WhatsApp</a> y te respondemos al tiro.</div>
+<div class="topbar"><span class="hide-sm">¿Tienes una consulta? </span><a data-wa href="#">Escríbenos por WhatsApp</a><span class="hide-sm"> y te respondemos al tiro</span></div>
 
 <header>
   <div class="wrap nav">
@@ -302,6 +367,7 @@ footer .soc svg{width:18px;height:18px}
         <a class="btn btn-ghost" data-link="instagram" target="_blank" rel="noopener"><span data-icon="ig"></span>Ver más en Instagram</a>
       </div>
       <div class="gallery" id="gallery"></div>
+      <h3 class="reels-head">Videos</h3>
       <div class="reels" id="reels"></div>
     </div>
   </section>
@@ -460,8 +526,8 @@ footer .soc svg{width:18px;height:18px}
     g.innerHTML = Array.from({length: 6}, () => '<figure class="ph">Foto de Instagram</figure>').join('');
   }
 
-  $('#reels').innerHTML = (C.reels || []).map(c =>
-    '<iframe src="https://www.instagram.com/reel/' + encodeURIComponent(c) + '/embed" loading="lazy" allowtransparency="true" scrolling="no" title="Video de Instagram de Deyto"></iframe>'
+  $('#reels').innerHTML = (C.reels || []).map(r =>
+    '<a class="reel" href="https://www.instagram.com/reel/' + encodeURIComponent(r.codigo) + '/" target="_blank" rel="noopener"><img src="' + esc(r.img) + '" alt="" loading="lazy"><i class="play"></i><span>' + esc(r.titulo) + '<small>Ver video en Instagram</small></span></a>'
   ).join('');
 
   // Contacto
@@ -474,9 +540,7 @@ footer .soc svg{width:18px;height:18px}
   if (C.instagram) rows.push(['Instagram', '<a href="' + esc(C.instagram) + '" target="_blank" rel="noopener">' + esc(C.instagramUsuario || 'Instagram') + '</a>']);
   $('#contactList').innerHTML = rows.map(r => '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>').join('');
 
-  $('#map').innerHTML = C.mapsEmbed
-    ? '<iframe src="' + esc(C.mapsEmbed) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa"></iframe>'
-    : '<a class="btn btn-ghost" href="' + esc(C.mapsUrl) + '" target="_blank" rel="noopener">' + ICONS.pin + 'Abrir en Google Maps</a>';
+  $('#map').innerHTML = '<a class="map-card" href="' + esc(C.mapsUrl) + '" target="_blank" rel="noopener"><img src="assets/fotos/foto1-local-cortina-instalada.jpg" alt="" loading="lazy"><span><i>' + ICONS.pin + '</i><b>Fábrica Deyto</b>' + esc(C.direccion) + '<em>Abrir en Google Maps →</em></span></a>';
 
   $('#copy').textContent = '© ' + new Date().getFullYear() + ' ' + C.nombre + ' · deyto.cl';
 
