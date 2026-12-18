@@ -39,6 +39,13 @@ window.DEYTO = {
   direccion: "Santa Teresa 3962, Alto Hospicio, Tarapacá",
   horario: ["Abierto las 24 horas"],
   zonas: ["Iquique", "Alto Hospicio", "Pozo Almonte", "Arica", "Envíos a todo Chile"],
+  // Ciudades grandes que se destacan según la ubicación aproximada del visitante (solo regiones XV, I y II)
+  ciudadesNorte: [
+    { nombre: "Arica",       lat: -18.478, lon: -70.321, instala: true },
+    { nombre: "Iquique",     lat: -20.214, lon: -70.152, instala: true },
+    { nombre: "Calama",      lat: -22.456, lon: -68.924, instala: false },
+    { nombre: "Antofagasta", lat: -23.650, lon: -70.400, instala: false }
+  ],
   mapsUrl: "https://maps.google.com/?cid=9377709454740736126",
   mapsResenaUrl: "",                    // pegar aquí el link "Pedir reseñas" de Google Business Profile
   mapsEmbed: "https://maps.google.com/maps?q=Santa%20Teresa%203962%2C%20Alto%20Hospicio&z=16&output=embed",
@@ -189,6 +196,17 @@ header{position:sticky;top:0;z-index:50;background:rgba(244,246,250,.88);backdro
 .zonas span svg{width:1em;height:1em}
 .zonas span.chile{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
 .zonas span .flag{width:22px;height:15px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.zonas span.here{font-size:1.15rem;padding:.65em 1.3em;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--blue),0 14px 30px -10px rgba(2,65,218,.6)}
+.zonas span.chile.here{box-shadow:inset 0 0 0 2px var(--blue),0 0 0 5px rgba(2,65,218,.18),0 14px 30px -10px rgba(2,65,218,.5)}
+.cerca{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;margin-top:2rem;padding:1.2rem 1.4rem;border-radius:18px;color:#fff;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.06) 0 2px,transparent 2px 22px),linear-gradient(120deg,var(--blue-d),var(--blue));animation:pop .5s both}
+.cerca i{flex:none;width:52px;height:52px;border-radius:14px;background:#fff;color:var(--blue);display:grid;place-items:center}
+.cerca i svg{width:28px;height:28px}
+.cerca div{flex:1 1 220px;min-width:0}
+.cerca small{display:block;opacity:.8;font-size:.85rem}
+.cerca b{display:block;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-size:clamp(2rem,6vw,2.8rem);line-height:1}
+.cerca span{display:block;opacity:.9;font-size:.95rem;margin-top:.2rem}
+@media(max-width:600px){.cerca{padding:1rem}.cerca .btn{flex:1 1 100%;justify-content:center}}
 
 /* Servicios */
 .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px;margin-top:2.5rem}
@@ -401,6 +419,7 @@ footer .soc svg{width:18px;height:18px}
       <p class="lead" data-text="descripcion"></p>
       <div class="stats" id="stats"></div>
       <div class="svc-grid" id="svcGrid"></div>
+      <div class="cerca" id="cerca" hidden></div>
       <div class="zonas" id="zonas"></div>
     </div>
   </section>
@@ -571,6 +590,42 @@ footer .soc svg{width:18px;height:18px}
 
   $('#stats').innerHTML = (C.destacados || []).map(d => '<div class="stat"><i>' + (ICONS[d.icono] || ICONS.shield) + '</i><div><b>' + esc(d.valor) + '</b><span>' + esc(d.texto) + '</span></div></div>').join('');
   $('#zonas').innerHTML = '<b>Dónde trabajamos</b>' + (C.zonas || []).map(z => /chile/i.test(z) ? '<span class="chile">' + ICONS.flagcl + esc(z) + '</span>' : '<span>' + ICONS.pin + esc(z) + '</span>').join('');
+
+  // Ciudad del visitante (ubicación aproximada por IP, sin pedir permiso)
+  const norte = (lat, lon) => lat <= -17.4 && lat >= -26.1 && lon >= -71.5 && lon <= -66.9;
+  const cercana = (lat, lon) => C.ciudadesNorte.reduce((a, c) => Math.hypot(c.lat - lat, (c.lon - lon) * Math.cos(lat * Math.PI / 180)) < Math.hypot(a.lat - lat, (a.lon - lon) * Math.cos(lat * Math.PI / 180)) ? c : a);
+  function destacar(geo) {
+    if (!geo || geo.pais !== 'CL') return;
+    const ciudad = norte(geo.lat, geo.lon) ? cercana(geo.lat, geo.lon) : null;
+    const chip = [...$$('#zonas span')].find(sp => ciudad && ciudad.instala ? sp.textContent.trim() === ciudad.nombre : sp.classList.contains('chile'));
+    if (chip) { chip.classList.add('here'); if (ciudad && ciudad.instala) chip.parentNode.insertBefore(chip, chip.parentNode.children[1]); }
+    if (!ciudad) return;
+    const msg = 'Hola Deyto, estoy en ' + ciudad.nombre + ' y quiero cotizar una cortina metálica.';
+    const box = $('#cerca');
+    box.innerHTML = '<i>' + ICONS.pin + '</i><div><small>¿Estás en ' + esc(ciudad.nombre) + '?</small><b>' + esc(ciudad.nombre) + '</b><span>' +
+      (ciudad.instala ? 'Fabricamos e instalamos en tu ciudad. Visita técnica sin costo.' : 'Despachamos cortinas e insumos a tu ciudad desde nuestra fábrica en Alto Hospicio.') +
+      '</span></div><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(msg) + '">' + ICONS.wa + 'Cotiza en ' + esc(ciudad.nombre) + '</a>';
+    box.hidden = false;
+  }
+  (async () => {
+    const demo = (location.search.match(/[?&]ciudad=([^&]+)/) || location.hash.match(/^#ciudad-(.+)$/) || [])[1];
+    if (demo) {
+      const d = decodeURIComponent(demo).toLowerCase();
+      const c = C.ciudadesNorte.find(x => x.nombre.toLowerCase() === d);
+      return destacar(c ? { pais: 'CL', lat: c.lat, lon: c.lon } : { pais: 'CL', lat: -33.45, lon: -70.66 });
+    }
+    if (!/(^|\.)deyto\.cl$|github\.io$/.test(location.hostname)) return; // solo en el sitio real
+    let geo = null;
+    try { geo = JSON.parse(sessionStorage.getItem('deytoGeo')); } catch (e) {}
+    if (!geo) {
+      const get = async (url, map) => { const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 2500);
+        try { const r = await fetch(url, { signal: ctl.signal }); return r.ok ? map(await r.json()) : null; } catch (e) { return null; } finally { clearTimeout(t); } };
+      geo = await get('https://get.geojs.io/v1/ip/geo.json', j => ({ pais: j.country_code, lat: +j.latitude, lon: +j.longitude }))
+         || await get('https://ipwho.is/?fields=country_code,latitude,longitude', j => ({ pais: j.country_code, lat: +j.latitude, lon: +j.longitude }));
+      if (geo && isFinite(geo.lat) && isFinite(geo.lon)) { try { sessionStorage.setItem('deytoGeo', JSON.stringify(geo)); } catch (e) {} } else geo = null;
+    }
+    destacar(geo);
+  })();
 
   // Galería
   const g = $('#gallery');
