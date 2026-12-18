@@ -603,7 +603,7 @@ footer .soc svg{width:18px;height:18px}
     const msg = 'Hola Deyto, estoy en ' + ciudad.nombre + ' y quiero cotizar una cortina metálica.';
     const box = $('#cerca');
     box.innerHTML = '<i>' + ICONS.pin + '</i><div><small>¿Estás en ' + esc(ciudad.nombre) + '?</small><b>' + esc(ciudad.nombre) + '</b><span>' +
-      (ciudad.instala ? 'Fabricamos e instalamos en tu ciudad. Visita técnica sin costo.' : 'Despachamos cortinas e insumos a tu ciudad desde nuestra fábrica en Alto Hospicio.') +
+      (ciudad.instala ? 'Fabricamos e instalamos en tu ciudad. Visita técnica sin costo.' : 'Despachamos e instalamos en ' + esc(ciudad.nombre) + ' y alrededores.') +
       '</span></div><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(msg) + '">' + ICONS.wa + 'Cotiza en ' + esc(ciudad.nombre) + '</a>';
     box.hidden = false;
   }
