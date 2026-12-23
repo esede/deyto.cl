@@ -7,14 +7,20 @@
 <meta name="description" content="Fabricación, instalación y reparación de cortinas metálicas de alta seguridad en Alto Hospicio, Iquique, Pozo Almonte, Arica y Antofagasta. Visita técnica sin costo. Cotiza por WhatsApp.">
 <meta property="og:title" content="Deyto | Cortinas metálicas de alta seguridad">
 <meta property="og:description" content="Más que una cortina, una barrera de seguridad. Cotiza por WhatsApp.">
-<meta property="og:image" content="https://deyto.cl/assets/logo.png">
+<meta property="og:image" content="https://deyto.cl/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://deyto.cl/">
 <meta name="theme-color" content="#0241da">
+<link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/logo-deyto.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://deyto.cl/">
+<link rel="preload" href="assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 /* =========================================================
    CONFIGURACIÓN: edita solo este bloque para actualizar el sitio
@@ -24,8 +30,7 @@ window.DEYTO = {
   razonSocial: "DEYTO Ltda.",
   eslogan: "Más que una cortina, una barrera de seguridad",
   descripcion: "Fabricamos e instalamos cortinas metálicas de alta seguridad en acero galvanizado, manuales y motorizadas. Más de 10 años protegiendo locales, bodegas y viviendas en el norte de Chile. Visita técnica sin costo.",
-  logo: "assets/logo.png",              // logo nuevo (se usa texto si falta)
-  heroImagen: "assets/hero.jpg",        // foto principal (opcional)
+  logo: "assets/logo-240.webp",              // logo nuevo (se usa texto si falta)
 
   whatsapp: "56999983289",              // solo dígitos, con 56
   whatsappMensaje: "Hola Deyto, vengo desde deyto.cl y quiero cotizar una cortina metálica.",
@@ -56,9 +61,9 @@ window.DEYTO = {
     { autor: "Gladys Cavagnola", estrellas: 5, texto: "" }
   ],
   reels: [                              // videos de Instagram (se abren en Instagram)
-    { codigo: "DhBrllMDVW8", titulo: "No vendemos cortinas de cualquier parte: las fabricamos", img: "assets/fotos/foto3-fabrica-perfilado.jpg" },
-    { codigo: "DYpa3NER9fZ", titulo: "Así instalamos una cortina metálica", img: "assets/fotos/foto2-instalacion-equipo.jpg" },
-    { codigo: "DdHwZ06PzAp", titulo: "Perfilado del acero en nuestra fábrica", img: "assets/fotos/foto4-perfilado-acero.jpg" }
+    { codigo: "DhBrllMDVW8", titulo: "No vendemos cortinas de cualquier parte: las fabricamos", img: "assets/fotos/foto3-fabrica-perfilado.webp" },
+    { codigo: "DYpa3NER9fZ", titulo: "Así instalamos una cortina metálica", img: "assets/fotos/foto2-instalacion-equipo.webp" },
+    { codigo: "DdHwZ06PzAp", titulo: "Perfilado del acero en nuestra fábrica", img: "assets/fotos/foto4-perfilado-acero.webp" }
   ],
 
   destacados: [
@@ -76,17 +81,20 @@ window.DEYTO = {
   ],
 
   galeria: [                            // fotos y videos (mejores de Instagram)
-    { src: "assets/fotos/foto1-local-cortina-instalada.jpg", alt: "Local comercial con cortina metálica Deyto instalada" },
-    { src: "assets/fotos/foto2-instalacion-equipo.jpg", alt: "Equipo Deyto instalando una cortina metálica" },
-    { src: "assets/fotos/foto3-fabrica-perfilado.jpg", alt: "Perfilado del acero en la fábrica de Alto Hospicio" },
-    { src: "assets/fotos/foto5-acero-galvanizado.jpg", alt: "Operario midiendo acero galvanizado" },
-    { src: "assets/fotos/foto4-perfilado-acero.jpg", alt: "Perfiladora de acero en la fábrica Deyto" },
-    { src: "assets/fotos/foto7-feria-cortina-exhibicion.jpg", alt: "Cortina metálica Deyto en exhibición" },
-    { src: "assets/fotos/foto6-equipo-expo-forede-2025.jpg", alt: "Equipo Deyto en Expo FOREDE 2025" }
+    { src: "assets/fotos/foto1-local-cortina-instalada.webp", alt: "Local comercial con cortina metálica Deyto instalada" },
+    { src: "assets/fotos/foto2-instalacion-equipo.webp", alt: "Equipo Deyto instalando una cortina metálica" },
+    { src: "assets/fotos/foto3-fabrica-perfilado.webp", alt: "Perfilado del acero en la fábrica de Alto Hospicio" },
+    { src: "assets/fotos/foto5-acero-galvanizado.webp", alt: "Operario midiendo acero galvanizado" },
+    { src: "assets/fotos/foto4-perfilado-acero.webp", alt: "Perfiladora de acero en la fábrica Deyto" },
+    { src: "assets/fotos/foto7-feria-cortina-exhibicion.webp", alt: "Cortina metálica Deyto en exhibición" },
+    { src: "assets/fotos/foto6-equipo-expo-forede-2025.webp", alt: "Equipo Deyto en Expo FOREDE 2025" }
   ]
 };
 </script>
 <style>
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/barlow-condensed-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/barlow-condensed-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:400 600;font-display:swap;src:url(assets/fonts/inter.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   --ink:#0a1633; --ink-2:#1c2a4d; --paper:#f2f6ff; --paper-2:#dfe8ff;
   --gold:#0241da; --gold-2:#9dbbff; --muted:#56627d; --wa:#25d366; --wa-dark:#128c7e;
@@ -237,6 +245,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(244,246,250,.88);backdro
 
 /* Reseñas */
 .reviews{background:var(--blue-dd);color:#fff}
+.reviews .eyebrow{color:var(--gold-2)}
 .reviews .lead{color:rgba(255,255,255,.7)}
 .rv-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:clamp(28px,5vw,70px);align-items:start}
 .score{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:2.2rem}
@@ -350,12 +359,12 @@ footer .soc svg{width:18px;height:18px}
 </head>
 <body>
 
-<div class="intro" aria-hidden="true"><img src="assets/logo.png" alt=""></div>
+<div class="intro" aria-hidden="true"><img src="assets/logo-240.webp" width="110" height="110" alt=""></div>
 <div class="topbar"><span class="hide-sm">¿Tienes una consulta? </span><a data-wa href="#">Escríbenos por WhatsApp</a><span class="hide-sm"> y te respondemos de inmediato</span></div>
 
 <header>
   <div class="wrap nav">
-    <a href="#inicio" class="brand" id="brand"></a>
+    <a href="#inicio" class="brand" id="brand"><img src="assets/logo-240.webp" width="50" height="50" alt="Deyto"></a>
     <nav class="nav-links">
       <a href="#servicios">Servicios</a>
       <a href="#galeria">Galería</a>
@@ -368,9 +377,9 @@ footer .soc svg{width:18px;height:18px}
 
 <main id="inicio">
   <section class="hero">
-    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-bg" id="heroBg"><img src="assets/hero.webp" srcset="assets/hero-960.webp 960w, assets/hero.webp 1600w" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high"></div>
     <div class="wrap hero-grid"><div class="hero-copy">
-      <img class="hero-logo" id="heroLogo" alt="" hidden>
+      <img class="hero-logo" src="assets/logo-240.webp" width="120" height="120" alt="Deyto">
       <p class="eyebrow" hidden id="heroEyebrow"></p>
       <h1 id="heroTitle"></h1>
       <p id="heroText"></p>
@@ -541,21 +550,6 @@ footer .soc svg{width:18px;height:18px}
   $$('[data-text]').forEach(el => { if (C[el.dataset.text]) el.textContent = C[el.dataset.text]; });
 
   // Marca y hero
-  const brand = $('#brand');
-  const logoImg = new Image();
-  logoImg.onload = () => {
-    brand.innerHTML = '<img src="' + esc(C.logo) + '" alt="' + esc(C.nombre) + '">';
-    const hl = $('#heroLogo'); hl.src = C.logo; hl.alt = C.nombre; hl.hidden = false;
-  };
-  logoImg.onerror = () => { brand.textContent = C.nombre.toUpperCase(); };
-  brand.textContent = C.nombre.toUpperCase();
-  logoImg.src = C.logo;
-
-  if (C.heroImagen) {
-    const hi = new Image();
-    hi.onload = () => { $('#heroBg').prepend(hi); };
-    hi.alt = ''; hi.src = C.heroImagen;
-  }
   $('#heroEyebrow').textContent = C.nombre;
   const words = C.eslogan.split(' ');
   const cut = Math.ceil(words.length / 2);
@@ -631,14 +625,14 @@ footer .soc svg{width:18px;height:18px}
   const g = $('#gallery');
   if (C.galeria.length) {
     g.innerHTML = C.galeria.map(it =>
-      '<figure><img src="' + esc(it.src) + '" alt="' + esc(it.alt || C.nombre) + '" loading="lazy"></figure>'
+      '<figure><img src="' + esc(it.src) + '" alt="' + esc(it.alt || C.nombre) + '" width="360" height="600" loading="lazy"></figure>'
     ).join('');
   } else {
     g.innerHTML = Array.from({length: 6}, () => '<figure class="ph">Foto de Instagram</figure>').join('');
   }
 
   $('#reels').innerHTML = (C.reels || []).map(r =>
-    '<a class="reel" href="https://www.instagram.com/reel/' + encodeURIComponent(r.codigo) + '/" target="_blank" rel="noopener"><img src="' + esc(r.img) + '" alt="" loading="lazy"><i class="play"></i><span>' + esc(r.titulo) + '<small>Ver video en Instagram</small></span></a>'
+    '<a class="reel" href="https://www.instagram.com/reel/' + encodeURIComponent(r.codigo) + '/" target="_blank" rel="noopener"><img src="' + esc(r.img) + '" width="360" height="600" alt="" loading="lazy"><i class="play"></i><span>' + esc(r.titulo) + '<small>Ver video en Instagram</small></span></a>'
   ).join('');
 
   // Contacto
@@ -651,13 +645,13 @@ footer .soc svg{width:18px;height:18px}
   if (C.instagram) rows.push(['Instagram', '<a href="' + esc(C.instagram) + '" target="_blank" rel="noopener">' + esc(C.instagramUsuario || 'Instagram') + '</a>']);
   $('#contactList').innerHTML = rows.map(r => '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>').join('');
 
-  $('#map').innerHTML = '<a class="map-card" href="' + esc(C.mapsUrl) + '" target="_blank" rel="noopener"><img src="assets/fotos/foto1-local-cortina-instalada.jpg" alt="" loading="lazy"><span><i>' + ICONS.gmaps + '</i><b>Fábrica Deyto</b>' + esc(C.direccion) + '<em>Abrir en Google Maps →</em></span></a>';
+  $('#map').innerHTML = '<a class="map-card" href="' + esc(C.mapsUrl) + '" target="_blank" rel="noopener"><img src="assets/fotos/foto1-local-cortina-instalada.webp" width="361" height="600" alt="" loading="lazy"><span><i>' + ICONS.gmaps + '</i><b>Fábrica Deyto</b>' + esc(C.direccion) + '<em>Abrir en Google Maps →</em></span></a>';
 
   $('#copy').textContent = '© ' + new Date().getFullYear() + ' ' + C.nombre + ' · deyto.cl';
 
   // Datos estructurados para Google
   const ld = { '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', name: C.nombre, url: 'https://deyto.cl/',
-    image: 'https://deyto.cl/' + C.logo, geo: { '@type': 'GeoCoordinates', latitude: -20.2804143, longitude: -70.0906691 }, telephone: '+' + C.whatsapp, sameAs: [C.instagram, C.facebook, C.facebook2, C.mapsUrl].filter(Boolean) };
+    image: 'https://deyto.cl/assets/og.jpg', logo: 'https://deyto.cl/assets/logo.png', geo: { '@type': 'GeoCoordinates', latitude: -20.2804143, longitude: -70.0906691 }, telephone: '+' + C.whatsapp, sameAs: [C.instagram, C.facebook, C.facebook2, C.mapsUrl].filter(Boolean) };
   if (C.direccion) ld.address = C.direccion;
   if (C.email) ld.email = C.email;
   ld.legalName = C.razonSocial;
