@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deyto | Cortinas metálicas en Alto Hospicio e Iquique</title>
-<meta name="description" content="Fabricación, instalación y reparación de cortinas metálicas de alta seguridad en Alto Hospicio, Iquique, Pozo Almonte, Arica y Antofagasta. Visita técnica sin costo. Cotiza por WhatsApp.">
+<meta name="description" content="Fabricación, instalación y reparación de cortinas metálicas de alta seguridad en Alto Hospicio, Iquique, Pozo Almonte, Arica, Antofagasta y Calama. Visita técnica sin costo. Cotiza por WhatsApp.">
 <meta property="og:title" content="Deyto | Cortinas metálicas de alta seguridad">
 <meta property="og:description" content="Más que una cortina, una barrera de seguridad. Cotiza por WhatsApp.">
 <meta property="og:image" content="https://deyto.cl/assets/og.jpg">
@@ -43,12 +43,12 @@ window.DEYTO = {
 
   direccion: "Santa Teresa 3962, Alto Hospicio, Tarapacá",
   horario: ["Abierto las 24 horas"],
-  zonas: ["Iquique", "Alto Hospicio", "Pozo Almonte", "Arica", "Antofagasta y alrededores", "Envíos a todo Chile"],
+  zonas: ["Iquique", "Alto Hospicio", "Pozo Almonte", "Arica", "Antofagasta y alrededores", "Calama y alrededores", "Envíos a todo Chile"],
   // Ciudades grandes que se destacan según la ubicación aproximada del visitante (solo regiones XV, I y II)
   ciudadesNorte: [
     { nombre: "Arica",       lat: -18.478, lon: -70.321, instala: true },
     { nombre: "Iquique",     lat: -20.214, lon: -70.152, instala: true },
-    { nombre: "Calama",      lat: -22.456, lon: -68.924, instala: false },
+    { nombre: "Calama",      lat: -22.456, lon: -68.924, instala: true },
     { nombre: "Antofagasta", lat: -23.650, lon: -70.400, instala: true }
   ],
   mapsUrl: "https://maps.google.com/?cid=9377709454740736126",
@@ -75,7 +75,7 @@ window.DEYTO = {
 
   servicios: [
     { titulo: "Fabricación a medida", texto: "Cortinas metálicas de alta seguridad fabricadas en nuestra planta de Alto Hospicio, en acero galvanizado y a la medida de tu local." },
-    { titulo: "Instalación manual o motorizada", texto: "Instalamos cortinas manuales y motorizadas en Iquique, Alto Hospicio, Pozo Almonte, Arica, Antofagasta y alrededores." },
+    { titulo: "Instalación manual o motorizada", texto: "Instalamos cortinas manuales y motorizadas en Iquique, Alto Hospicio, Pozo Almonte, Arica, Antofagasta, Calama y alrededores." },
     { titulo: "Mantención y reparación", texto: "Reparamos y mantenemos tu cortina para que funcione suave y segura por muchos años." },
     { titulo: "Venta de insumos", texto: "Motores, lamas, ejes, guías y repuestos. Hacemos envíos a todo Chile." }
   ],
@@ -597,7 +597,7 @@ footer .soc svg{width:18px;height:18px}
     const msg = 'Hola Deyto, estoy en ' + ciudad.nombre + ' y quiero cotizar una cortina metálica.';
     const box = $('#cerca');
     box.innerHTML = '<i>' + ICONS.pin + '</i><div><small>¿Estás en ' + esc(ciudad.nombre) + '?</small><b>' + esc(ciudad.nombre) + '</b><span>' +
-      (ciudad.instala && ciudad.nombre !== 'Antofagasta' ? 'Fabricamos e instalamos en tu ciudad. Visita técnica sin costo.' : 'Despachamos e instalamos en ' + esc(ciudad.nombre) + ' y alrededores.') +
+      (ciudad.instala && !['Antofagasta', 'Calama'].includes(ciudad.nombre) ? 'Fabricamos e instalamos en tu ciudad. Visita técnica sin costo.' : 'Despachamos e instalamos en ' + esc(ciudad.nombre) + ' y alrededores.') +
       '</span></div><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(msg) + '">' + ICONS.wa + 'Cotiza en ' + esc(ciudad.nombre) + '</a>';
     box.hidden = false;
   }
